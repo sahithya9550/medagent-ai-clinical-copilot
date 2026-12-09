@@ -1,4 +1,4 @@
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 import hmac
 import os
 import smtplib
@@ -15,7 +15,7 @@ def participant(label):
     with st.container(border=True):
         st.subheader(f"{label} availability")
         zone = st.selectbox("Time zone", ZONES, key=f"{label}-zone")
-        day = st.date_input("Local date", datetime.now(ZoneInfo(zone)).date(), key=f"{label}-date")
+        day = st.date_input("Local date", datetime.now(ZoneInfo(zone)).date() + timedelta(days=1), key=f"{label}-date")
         a, b = st.columns(2)
         start = a.time_input("Available from", time(9), key=f"{label}-start")
         end = b.time_input("Available until", time(17), key=f"{label}-end")
