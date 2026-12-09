@@ -4,13 +4,9 @@ from langchain_community.vectorstores import FAISS
 from langchain_openai import OpenAIEmbeddings
 from langchain.tools import tool
 
-VECTORSTORE = None
-
-
-def build_ehr_vectorstore(pdf_paths: list) -> None:
+def build_ehr_vectorstore(pdf_paths: list[str]) -> FAISS:
     """Load EHR PDFs and build FAISS vector store."""
-    
-    global VECTORSTORE
+
     all_docs = []
 
     for path in pdf_paths:
@@ -26,20 +22,19 @@ def build_ehr_vectorstore(pdf_paths: list) -> None:
 
     embeddings = OpenAIEmbeddings()
 
-    VECTORSTORE = FAISS.from_documents(chunks, embeddings)
+    if not chunks:
+        raise ValueError("The uploaded PDFs contain no extractable text.")
+    return FAISS.from_documents(chunks, embeddings)
 
-    print(f"[EHR] Built vector store with {len(chunks)} chunks")
 
+def search_patient_history_tool(vectorstore: FAISS | None = None):
+    @tool
+    def search_patient_history(query: str) -> str:
+        """Search the active session's uploaded sample documents."""
+        if vectorstore is None:
+            return "No records loaded. Upload a sample PDF first."
 
-@tool
-def search_patient_history(query: str) -> str:
-    """Search patient medical history for relevant information."""
+        docs = vectorstore.similarity_search(query, k=4)
+        return "Relevant document excerpts:\n" + "\n\n".join(doc.page_content for doc in docs)
 
-    if VECTORSTORE is None:
-        return "No patient records loaded. Please upload EHR documents."
-
-    docs = VECTORSTORE.similarity_search(query, k=4)
-
-    context = "\n\n".join([d.page_content for d in docs])
-
-    return f"Relevant patient history:\n{context}"
+    return search_patient_history

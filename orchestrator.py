@@ -8,7 +8,7 @@ from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
-from tools.ehr_tool import search_patient_history
+from tools.ehr_tool import search_patient_history_tool
 from tools.fda_tool import check_drug_interactions
 
 
@@ -64,12 +64,12 @@ def generate_soap_note(conversation: str) -> str:
     return response.choices[0].message.content
 
 
-def build_medagent():
+def build_medagent(vectorstore=None):
     if not os.getenv("OPENAI_API_KEY"):
         raise ValueError("OPENAI_API_KEY not found in environment. Add it to .env")
 
     tools = [
-        search_patient_history,
+        search_patient_history_tool(vectorstore),
         check_drug_interactions,
         analyze_lab_values,
         generate_soap_note,

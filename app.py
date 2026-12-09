@@ -9,15 +9,19 @@ st.set_page_config(page_title="MedAgent", page_icon="🩺", layout="wide")
 st.title("🩺 MedAgent — AI Clinical Copilot")
 
 if "agent" not in st.session_state:
-    st.session_state.agent = build_medagent()
+    try:
+        st.session_state.agent = build_medagent()
+    except ValueError:
+        st.info("Set OPENAI_API_KEY in your local environment to run the model-backed app.")
+        st.stop()
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 with st.sidebar:
-    st.header("Upload Patient Records")
+    st.header("Upload Synthetic Records")
     uploaded = st.file_uploader(
-        "Upload EHR PDFs",
+        "Upload synthetic EHR PDFs",
         type="pdf",
         accept_multiple_files=True,
     )
@@ -31,7 +35,9 @@ with st.sidebar:
                     tmp.write(f.read())
                     paths.append(tmp.name)
 
-            build_ehr_vectorstore(paths)
+            vectorstore = build_ehr_vectorstore(paths)
+            st.session_state.agent = build_medagent(vectorstore)
+            st.session_state.messages = []
             st.success(f"Loaded {len(paths)} EHR document(s)")
 
         except Exception as e:
