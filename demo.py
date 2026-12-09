@@ -2,6 +2,7 @@ from pathlib import Path
 import re
 
 import streamlit as st
+from appointments import render as render_appointments
 
 RECORDS = {
     "Intake note": "Morgan Lee reported a two-week history of fatigue at a fictional training visit.",
@@ -12,6 +13,10 @@ RECORDS = {
 st.set_page_config(page_title="MedAgent", layout="wide")
 stylesheet = Path(__file__).with_name("portfolio.css").read_text()
 st.markdown(f"<style>{stylesheet}</style>", unsafe_allow_html=True)
+view = st.segmented_control("Workspace", ["Appointment scheduling", "Record review"], default="Appointment scheduling")
+if view != "Record review":
+    render_appointments()
+    st.stop()
 st.markdown('<section class="pf-hero"><div><strong>MedAgent</strong><h1>Find the evidence in the record</h1><p>Search fictional chart notes or review how an excerpt supports a SOAP outline.</p></div><span class="pf-art folio" aria-hidden="true"></span></section>', unsafe_allow_html=True)
 st.caption("This interactive walkthrough uses fictional records and runs without an external model.")
 controls, result = st.columns([1, 1.4], gap="large")

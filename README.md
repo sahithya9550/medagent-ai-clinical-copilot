@@ -15,6 +15,24 @@
 
 ![MedAgent searching fictional chart records for a term and showing the matching excerpt](docs/demo.webp)
 
+## Appointment scheduling
+
+1. Enter a date, availability window, and time zone for the doctor and patient. Add a busy period if either person has a conflict.
+2. Pick an overlapping slot and enter both attendee addresses.
+3. Download the calendar invite, or send it from a private deployment with mail configured.
+
+```mermaid
+flowchart TD
+    A["Doctor and patient availability"] --> B["Normalize time zones and exclude busy periods"]
+    B --> C["Choose a shared slot"]
+    C --> D["Create an RSVP-enabled invitation"]
+    D --> E["Download calendar file"]
+    D --> F["Send via authenticated SMTP"]
+```
+
+The hosted demo uses entered availability rather than direct calendar-account access. No mail credentials are configured in the public demo. A private deployment can enable delivery with `MEDAGENT_SCHEDULER_TOKEN`, `MEDAGENT_SMTP_HOST`, `MEDAGENT_SMTP_PORT`, `MEDAGENT_SMTP_SENDER`, and `MEDAGENT_SMTP_PASSWORD`. Use a trusted private SMTP provider and a deployment restricted to the scheduling team. The attendee calendar handles accept/decline responses. The app does not read RSVP status or attach clinical records.
+
+
 ## Try the workflow
 
 Try a multi-term search such as **fatigue and sleep**. Each result shows which terms matched and which fictional record supplied the excerpt. Use **Save evidence notes** to download the matching excerpts.

@@ -113,3 +113,12 @@
   background: var(--portfolio-accent); color: #fff; border-color: var(--portfolio-accent);
 }
 [data-testid="stAppViewContainer"] button p { color: inherit; }
+
+[data-testid="stVerticalBlockBorderWrapper"] > div {
+  border-color: #b9d3c9;
+  border-radius: 19px;
+}
+[data-testid="stForm"] {
+  background: radial-gradient(ellipse at 100% 0%, #d8f5ea, transparent 57%), #fff;
+  box-shadow: 0 12px 32px #19594e12;
+}
