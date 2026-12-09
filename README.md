@@ -2,7 +2,7 @@
 
 # MedAgent
 
-**Explore document retrieval and note organization using fictional clinical records.**
+**Find shared appointment times, prepare RSVP invitations, and explore fictional records.**
 
 <img alt="Python" src="https://img.shields.io/badge/Python-1d4ed8">
 <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-0f766e">
@@ -13,7 +13,7 @@
 
 </div>
 
-![MedAgent searching fictional chart records for a term and showing the matching excerpt](docs/demo.webp)
+![MedAgent displaying appointment availability controls for a doctor and patient](docs/demo.webp)
 
 ## Appointment scheduling
 
