@@ -17,6 +17,8 @@
 
 ## Try the workflow
 
+Try a multi-term search such as **fatigue and sleep**. Each result shows which terms matched and which fictional record supplied the excerpt. Use **Save evidence notes** to download the matching excerpts.
+
 1. Search the fictional chart for **fatigue**, **sleep**, or **hemoglobin**.
 2. Expand the matched chart entry.
 3. Open **Review note outline** to see how source notes can inform a structured draft.

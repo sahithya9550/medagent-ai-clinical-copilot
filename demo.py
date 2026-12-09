@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 import streamlit as st
 
@@ -25,13 +26,20 @@ with controls:
 with result:
     if task == "Search sample records":
         st.subheader("Matching evidence")
-        matches = [
-            (label, record) for label, record in RECORDS.items()
-            if query and query in record.casefold()
-        ]
-        for label, record in matches:
+        terms = set(re.findall(r"\w+", query)) - {"a", "the", "and", "in", "about"}
+        matches = []
+        for label, record in RECORDS.items():
+            found = terms & set(re.findall(r"\w+", record.casefold()))
+            if found:
+                matches.append((label, record, found))
+        matches.sort(key=lambda match: (-len(match[2]), match[0]))
+        for label, record, found in matches:
             with st.expander(label, expanded=True):
                 st.write(record)
+                st.caption(f"Matched terms: {', '.join(sorted(found))}")
+        if matches:
+            excerpts = "\n".join(f"- {label}: {record}" for label, record, _ in matches)
+            st.download_button("Save evidence notes", excerpts, "medagent-evidence.md", "text/markdown")
         if not matches:
             st.info("Try fatigue, sleep, or hemoglobin.")
     else:
