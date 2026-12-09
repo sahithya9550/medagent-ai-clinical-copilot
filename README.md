@@ -1,12 +1,14 @@
-# medagent-ai-clinical-copilot
+# MedAgent
 
-THE PROBLEM
-Doctors spend 35–40% of their time on admin tasks — reading patient history, writing SOAP notes, reviewing labs,
-checking drug interactions. No product today gives a doctor a real-time AI copilot that handles ALL these tasks
-autonomously with a full agentic reasoning loop.
+MedAgent is a Streamlit prototype for exploring questions about sample clinical documents. It uses LangChain to route requests to tools that search uploaded PDFs, look up OpenFDA label data, flag example lab ranges, or draft SOAP notes.
 
+## Run locally
 
-How to Run: 
-source venv/bin/activate && streamlit run app.py — Open http://localhost:8501. Upload patient
-PDFs in sidebar, then ask: "Check interactions between metformin and lisinopril" or "Generate a SOAP note from
-this conversation."
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install streamlit python-dotenv langchain langchain-openai langchain-community langchain-text-splitters langchain-core openai requests pypdf faiss-cpu
+streamlit run app.py
+```
+
+Set `OPENAI_API_KEY` in your shell or local `.env` before launching. Use synthetic documents and fictional conversations for the demo. The prototype uses an external model provider and is for development and evaluation.
